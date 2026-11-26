@@ -352,9 +352,9 @@ void World::PreviewLumber() const
             float norm_max_lumber = tiles[index].GetMaxLumber() / max_lumber_max;
 
             Color c = {
-                std::lerp(low_col.r, high_col.r, norm_max_lumber),
-                std::lerp(low_col.g, high_col.g, norm_max_lumber),
-                std::lerp(low_col.b, high_col.b, norm_max_lumber),
+                static_cast<unsigned char>(std::lerp(low_col.r, high_col.r, norm_max_lumber)),
+                static_cast<unsigned char>(std::lerp(low_col.g, high_col.g, norm_max_lumber)),
+                static_cast<unsigned char>(std::lerp(low_col.b, high_col.b, norm_max_lumber)),
                 255
             };
 
