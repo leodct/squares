@@ -679,7 +679,7 @@ void World::GenerateTectonics()
                 plateSizes[pid]++;
             }
         }
-        int max_allowed_size = (width * height) * 0.1f;
+        int max_allowed_size = static_cast<int>(static_cast<float>(width * height) * 0.1f);
 
         // 3. Identify edge plates for compensation
         std::vector<bool> isEdgePlate(num_plates, false);
@@ -741,7 +741,7 @@ void World::GenerateTectonics()
             if (rootI != i) continue; 
 
             const auto& neighbors = plateNeighbors[i];
-            int neighborCount = neighbors.size();
+            int neighborCount = static_cast<int>(neighbors.size());
             if (neighborCount == 0) continue;
 
             int effectiveNeighborCount = neighborCount;
@@ -758,7 +758,7 @@ void World::GenerateTectonics()
                 default: mergeChance = 0.75f; break; // Capped max probability
             }
 
-            float roll = static_cast<float>(rand()) / RAND_MAX;
+            float roll = static_cast<float>(rand()) / static_cast<float>(RAND_MAX);
             if (roll < mergeChance) {
                 int targetPlate = -1;
                 int maxSharedBorder = -1;
@@ -833,17 +833,17 @@ void World::GenerateTectonics()
 
     for (int i = 0; i < final_plate_count; ++i) {
         if (count[i] > 0) {
-            plates[i] = {sumX[i] / count[i], sumY[i] / count[i]};
+            plates[i] = {sumX[i] / static_cast<float>(count[i]), sumY[i] / static_cast<float>(count[i])};
         }
     }
 
     // Now that all the plates are settled, we give them some velocities
     plate_velocities = std::vector<Vector2>(plates.size());
     
-    for (int i = 0; i < plate_velocities.size(); i++) {
+    for (size_t i = 0; i < plate_velocities.size(); i++) {
         // Random angle and speed
-        float angle = static_cast<float>(rand()) / RAND_MAX * 2.0f * PI;
-        float speed = 0.5f + static_cast<float>(rand()) / RAND_MAX * 1.5f; // speed magnitude
+        float angle = static_cast<float>(rand()) / static_cast<float>(RAND_MAX) * 2.0f * PI;
+        float speed = 0.5f + static_cast<float>(rand()) / static_cast<float>(RAND_MAX) * 1.5f; // speed magnitude
         
         plate_velocities[i] = {
             cosf(angle) * speed,
