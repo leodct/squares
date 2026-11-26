@@ -493,7 +493,7 @@ void World::PreviewMinerals() const
     Color high_col = {235, 250, 100, 255};
 
     // Get highest stone value.
-    float max_minerals = 0;
+    unsigned int max_minerals = 0;
     for (const Tile& t : tiles){
         if (t.GetMinerals() > max_minerals) max_minerals = t.GetMinerals();
     }
@@ -508,12 +508,12 @@ void World::PreviewMinerals() const
                 continue;
             }
 
-            float norm_max_metals = tiles[index].GetMinerals() / max_minerals;
+            float norm_max_metals = static_cast<float>(tiles[index].GetMinerals()) / static_cast<float>(max_minerals);
 
             Color c = {
-                std::lerp(low_col.r, high_col.r, norm_max_metals),
-                std::lerp(low_col.g, high_col.g, norm_max_metals),
-                std::lerp(low_col.b, high_col.b, norm_max_metals),
+                static_cast<unsigned char>(std::lerp(low_col.r, high_col.r, norm_max_metals)),
+                static_cast<unsigned char>(std::lerp(low_col.g, high_col.g, norm_max_metals)),
+                static_cast<unsigned char>(std::lerp(low_col.b, high_col.b, norm_max_metals)),
                 255
             };
 
