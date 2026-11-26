@@ -1721,7 +1721,6 @@ void World::PopulateTiles()
             int metal_multiplier = 3e7; 
             metal_amount = static_cast<unsigned int>(std::clamp((std::pow(final_metal_factor, 2.0) * metal_multiplier), 0.0, static_cast<double>(UINT32_MAX)));
 
-
             tile.SetMetals(metal_amount);
             
             // ==================
@@ -1747,11 +1746,9 @@ void World::PopulateTiles()
             coal_score = std::clamp(coal_score, 0.0f, 1.0f);
 
             unsigned int coal_multiplier = 4e6;
-            unsigned int calculated_coal = static_cast<long long>(std::pow(coal_score, 2.5f) * coal_multiplier);
-
-            coal_amount = std::min(UINT32_MAX, calculated_coal);
+            coal_amount = static_cast<unsigned int>(std::clamp((std::pow(coal_score, 2.5) * coal_multiplier), 0.0, static_cast<double>(UINT32_MAX)));
+            
             tile.SetCoal(coal_amount);
-
 
             // ==================
             // === 6. MINERALS ===
