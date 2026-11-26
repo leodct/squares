@@ -1200,14 +1200,16 @@ void World::GenerateClimate()
                 int neighborCount = 0;
                 for (int sy = -1; sy <= 1; sy++) {
                     for (int sx = -1; sx <= 1; sx++) {
-                        if (sx < 0 || sy < 0 || sx > width || sy > height){
+                        int nx = x + sx;
+                        int ny = y + sy;
+                        if (nx < 0 || ny < 0 || nx >= width || ny >= height) {
                             continue;
                         }
-                        neighborSum += currentTempBuffer[(x + sx) + (y + sy) * width];
+                        neighborSum += currentTempBuffer[nx + ny * width];
                         neighborCount++;
                     }
                 }
-                float avgNeighborT = neighborSum / neighborCount;
+                float avgNeighborT = neighborSum / static_cast<float>(neighborCount);
 
                 // Blend advection and diffusion
                 float advectionVal = std::lerp(localT, upstreamT, 0.25f);
