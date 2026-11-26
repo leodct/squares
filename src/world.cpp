@@ -476,9 +476,9 @@ void World::PreviewCoal() const
             float norm_max_metals = static_cast<float>(tiles[index].GetCoal()) / static_cast<float>(max_coal);
 
             Color c = {
-                static_cast<unsigned int>(std::lerp(low_col.r, high_col.r, norm_max_metals)),
-                static_cast<unsigned int>(std::lerp(low_col.g, high_col.g, norm_max_metals)),
-                static_cast<unsigned int>(std::lerp(low_col.b, high_col.b, norm_max_metals)),
+                static_cast<unsigned char>(std::lerp(low_col.r, high_col.r, norm_max_metals)),
+                static_cast<unsigned char>(std::lerp(low_col.g, high_col.g, norm_max_metals)),
+                static_cast<unsigned char>(std::lerp(low_col.b, high_col.b, norm_max_metals)),
                 255
             };
 
