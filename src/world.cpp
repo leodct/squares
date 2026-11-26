@@ -105,10 +105,10 @@ void World::PreviewHeight() const
     for (int y = 0; y < height; ++y) {
         for (int x = 0; x < width; ++x) {
             int index = x + y * width;
-            unsigned char height = tiles[index].GetHeight();
-            unsigned char shade = height;
+            unsigned char tileHeight = tiles[index].GetHeight();
+            unsigned char shade = tileHeight;
             Color c;
-            if (height <= sea_level){
+            if (tileHeight <= sea_level){
                 int blue = std::min(255, shade + 25);
                 c = { shade, shade, static_cast<unsigned char>(blue), 255 };
             }
