@@ -1696,11 +1696,8 @@ void World::PopulateTiles()
 
             // Scale exponentially so extreme jagged peaks hit rich status (>100M)
             long long stone_multiplier = 5e8;
-            stone_amount = (std::pow(stone_score, 8.0f) * stone_multiplier);
             //stone_amount = stone_score * stone_multiplier;
-            if (stone_amount > UINT32_MAX) {
-                stone_amount = UINT32_MAX;
-            }
+            stone_amount = static_cast<unsigned int>(std::clamp((std::pow(stone_score, 8.0) * stone_multiplier), 0.0, static_cast<double>(UINT32_MAX)));
 
             tile.SetStone(stone_amount);
 
