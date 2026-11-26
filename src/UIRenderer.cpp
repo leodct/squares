@@ -11,7 +11,7 @@ UIRenderer::UIRenderer()
 {
 }
 
-void UIRenderer::Draw(PreviewMode mode, Camera2D camera, Game &game, World &world)
+void UIRenderer::Draw(PreviewMode &mode, Camera2D camera, Game &game, World &world)
 {
         //ImGui::SetWindowFontScale(2.0f);
         ImGui::PushFont(NULL, ImGui::GetStyle().FontSizeBase * 1.25f);

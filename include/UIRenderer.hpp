@@ -9,7 +9,7 @@ class UIRenderer{
 public:
     UIRenderer();
 
-    static void Draw(PreviewMode mode, Camera2D camera, Game &game, World &world);
+    static void Draw(PreviewMode &mode, Camera2D camera, Game &game, World &world);
 private:
 };
 
