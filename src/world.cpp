@@ -1202,6 +1202,7 @@ void World::GenerateClimate()
                     for (int sx = -1; sx <= 1; sx++) {
                         int nx = x + sx;
                         int ny = y + sy;
+                        // Do not the out of bounds read!
                         if (nx < 0 || ny < 0 || nx >= width || ny >= height) {
                             continue;
                         }
