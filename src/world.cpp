@@ -859,8 +859,8 @@ void World::GenerateHeightmap()
     siv::PerlinNoise::seed_type perlin_seed = static_cast<siv::PerlinNoise::seed_type>(seed);
     siv::PerlinNoise perlin{perlin_seed};
     
-    float centerX = width * 0.5f;
-    float centerY = height * 0.5f;
+    float centerX = static_cast<float>(width) * 0.5f;
+    float centerY = static_cast<float>(height) * 0.5f;
     float maxDist = std::sqrt(centerX * centerX + centerY * centerY);
     float fadeStart = 0.6f;
     
@@ -872,8 +872,8 @@ void World::GenerateHeightmap()
             int index = x + y * width;
             float dampening = 1.0f;
 
-            float nx = static_cast<float>(x) / width;
-            float ny = static_cast<float>(y) / height;
+            float nx = static_cast<float>(x) / static_cast<float>(width);
+            float ny = static_cast<float>(y) / static_cast<float>(height);
             
             float dx = static_cast<float>(x) - centerX;
             float dy = static_cast<float>(y) - centerY;
@@ -884,7 +884,7 @@ void World::GenerateHeightmap()
                 dampening *= dampening;
             }
             
-            float elevation = perlin.normalizedOctave2D_01(nx * 4.0f, ny * 4.0f, 3, 0.5f);
+            float elevation = static_cast<float>(perlin.normalizedOctave2D_01(nx * 4.0f, ny * 4.0f, 3, 0.5f));
             elevation *= dampening;
             elevation = elevation * 120.0f;
 
@@ -912,7 +912,7 @@ void World::GenerateHeightmap()
                     int plateB = tiles[nIndex].GetPlateId();
 
                     if (plateA != plateB && plateA >= 0 && plateB >= 0 && 
-                        plateA < plates.size() && plateB < plates.size()) 
+                        plateA < static_cast<int>(plates.size()) && plateB < static_cast<int>(plates.size())) 
                     {
                         Vector2 cA = plates[plateA];
                         Vector2 cB = plates[plateB];
@@ -935,14 +935,14 @@ void World::GenerateHeightmap()
                             tectonicDelta = std::abs(approachSpeed) * 6.0f; 
                         }
 
-                        float breakUpNoise = perlin.octave2D_01(static_cast<float>(x) * 0.2f, static_cast<float>(y) * 0.2f, 2);
+                        float breakUpNoise = static_cast<float>(perlin.octave2D_01(static_cast<float>(x) * 0.2f, static_cast<float>(y) * 0.2f, 2));
                         if (approachSpeed <= 0.0f && breakUpNoise < 0.35f) {
                             tectonicDelta *= 0.2f; 
                         }
 
                         int spreadRadius = 6;
-                        float edgeCenterX = (static_cast<float>(x) + nx) * 0.5f;
-                        float edgeCenterY = (static_cast<float>(y) + ny) * 0.5f;
+                        float edgeCenterX = (static_cast<float>(x) + static_cast<float>(nx)) * 0.5f;
+                        float edgeCenterY = (static_cast<float>(y) + static_cast<float>(ny)) * 0.5f;
 
                         for (int sy = -spreadRadius; sy <= spreadRadius; ++sy) {
                             for (int sx = -spreadRadius; sx <= spreadRadius; ++sx) {
@@ -957,8 +957,8 @@ void World::GenerateHeightmap()
                                     float distDy = targetY - edgeCenterY;
                                     float dist = std::sqrt(distDx * distDx + distDy * distDy);
 
-                                    if (dist <= spreadRadius) {
-                                        float rawFalloff = 1.0f - (dist / (spreadRadius + 1.0f));
+                                    if (dist <= static_cast<float>(spreadRadius)) {
+                                        float rawFalloff = 1.0f - (dist / (static_cast<float>(spreadRadius) + 1.0f));
                                         float falloff = rawFalloff * rawFalloff;
                                         
                                         int targetIndex = gridX + gridY * width;
@@ -1010,9 +1010,9 @@ void World::GenerateHeightmap()
                 float base_continental_increment = 4;
                 float domeBoost = inlandFactor * 2.0f + base_continental_increment;
 
-                float nx = static_cast<float>(x) / width;
-                float ny = static_cast<float>(y) / height;
-                float internalNoise = perlin.normalizedOctave2D_01(nx * 12.0f, ny * 12.0f, 3, 0.5f);
+                float nx = static_cast<float>(x) / static_cast<float>(width);
+                float ny = static_cast<float>(y) / static_cast<float>(height);
+                float internalNoise = static_cast<float>(perlin.normalizedOctave2D_01(nx * 12.0f, ny * 12.0f, 3, 0.5f));
 
                 float internalMountains = internalNoise * inlandFactor * 48.0f;
 
@@ -1066,16 +1066,16 @@ void World::GenerateClimate()
     srand(seed);
     for (int i = 0; i < numSources; ++i) {
         Vector2 origin = { static_cast<float>(rand() % width), static_cast<float>(rand() % height) };
-        float angle = static_cast<float>(rand()) / RAND_MAX * 2.0f * PI;
-        float speed = 0.5f + static_cast<float>(rand()) / RAND_MAX * 1.5f; 
+        float angle = static_cast<float>(rand()) / static_cast<float>(RAND_MAX) * 2.0f * PI;
+        float speed = 0.5f + static_cast<float>(rand()) / static_cast<float>(RAND_MAX) * 1.5f; 
         windSources.push_back({ origin, { cosf(angle) * speed, sinf(angle) * speed } });
     }
 
     for (int y = 0; y < height; ++y) {
         for (int x = 0; x < width; ++x) {
             int index = x + y * width;
-            float nx = static_cast<float>(x) / width;
-            float ny = static_cast<float>(y) / height;
+            float nx = static_cast<float>(x) / static_cast<float>(width);
+            float ny = static_cast<float>(y) / static_cast<float>(height);
 
             Vector2 interpolatedWind = {0.0f, 0.0f};
             float totalWeight = 0.0f;
@@ -1096,12 +1096,12 @@ void World::GenerateClimate()
             }
 
             if (tiles[index].GetHeight() <= sea_level) {
-                float multiplier = 1 + (sea_level - tiles[index].GetHeight()) / sea_level;
+                float multiplier = static_cast<float>(1 + (sea_level - tiles[index].GetHeight()) / sea_level);
                 interpolatedWind.x *= multiplier;
                 interpolatedWind.y *= multiplier;
             }
 
-            float noiseAngle = perlin.normalizedOctave2D_01(nx * 3.0f, ny * 3.0f, 2, 0.5f) * 2.0f * PI;
+            float noiseAngle = static_cast<float>(perlin.normalizedOctave2D_01(nx * 3.0f, ny * 3.0f, 2, 0.5f)) * 2.0f * PI;
             Vector2 finalWind = {
                 interpolatedWind.x + cosf(noiseAngle) * 0.5f,
                 interpolatedWind.y + sinf(noiseAngle) * 0.5f
@@ -1114,8 +1114,8 @@ void World::GenerateClimate()
     // ============================================
     // === 2. TEMPERATURE (With Wind Advection) ===
     // ============================================
-    float equatorY = height * 0.5f;
-    float maxDistFromEquator = height * 0.5f;
+    float equatorY = static_cast<float>(height) * 0.5f;
+    float maxDistFromEquator = static_cast<float>(height) * 0.5f;
 
     float polarWidth     = 0.20f; 
     float temperateWidth = 0.50f; 
@@ -1137,10 +1137,10 @@ void World::GenerateClimate()
     for (int y = 0; y < height; y++) {
         for (int x = 0; x < width; x++) {
             int index = x + y * width;
-            float nx = static_cast<float>(x) / width;
-            float ny = static_cast<float>(y) / height;
+            float nx = static_cast<float>(x) / static_cast<float>(width);
+            float ny = static_cast<float>(y) / static_cast<float>(height);
 
-            float bandWarp = (perlin.normalizedOctave2D_01(nx * 2.0f, ny * 2.0f, 2, 0.5f) - 0.5f) * 0.3f;
+            float bandWarp = (static_cast<float>(perlin.normalizedOctave2D_01(nx * 2.0f, ny * 2.0f, 2, 0.5f)) - 0.5f) * 0.3f;
             float distFromEquator = std::abs(static_cast<float>(y) - equatorY);
             float poleDist = 1.0f - (distFromEquator / maxDistFromEquator);
             poleDist = std::clamp(poleDist + bandWarp, 0.0f, 1.0f);
@@ -1159,7 +1159,7 @@ void World::GenerateClimate()
                 baseTemp = tropicalTempMin + t * (tropicalTempMax - tropicalTempMin);
             }
 
-            float localNoise = (perlin.normalizedOctave2D_01(nx * 8.0f, ny * 8.0f, 1, 0.5f) - 0.5f) * 2.0f; 
+            float localNoise = (static_cast<float>(perlin.normalizedOctave2D_01(nx * 8.0f, ny * 8.0f, 1, 0.5f)) - 0.5f) * 2.0f; 
             float estimatedTemp = baseTemp + localNoise;
 
             float tileHeight = static_cast<float>(tiles[index].GetHeight());
@@ -1258,12 +1258,12 @@ void World::GenerateClimate()
             int index = x + y * width;
             if (tiles[index].GetHeight() <= sea_level) continue;
 
-            float nx = static_cast<float>(x) / width;
-            float ny = static_cast<float>(y) / height;
+            float nx = static_cast<float>(x) / static_cast<float>(width);
+            float ny = static_cast<float>(y) / static_cast<float>(height);
 
             // A. Base Perlin Noise Continental Rainfall (Broad, organic climate zones)
-            float baseRain = perlinRain.normalizedOctave2D_01(nx * 3.0f, ny * 3.0f, 3, 0.5f);
-            baseRain = 2.5 * std::pow(baseRain, 2.5);
+            float baseRain = static_cast<float>(perlinRain.normalizedOctave2D_01(nx * 3.0f, ny * 3.0f, 3, 0.5f));
+            baseRain = 2.5f * std::pow(baseRain, 2.5f);
 
             // B. Wind & Orographic Modification
             float mod = 0.0f;
@@ -1447,8 +1447,8 @@ void World::GenerateRivers()
                     int py = idx / width;
 
                     bool tooClose = false;
-                    for (const auto& seed : chosenSeeds) {
-                        int distSq = (px - seed.first) * (px - seed.first) + (py - seed.second) * (py - seed.second);
+                    for (const auto& river_seed : chosenSeeds) {
+                        int distSq = (px - river_seed.first) * (px - river_seed.first) + (py - river_seed.second) * (py - river_seed.second);
                         if (distSq < 36) { // Minimum 6 tiles apart
                             tooClose = true;
                             break;
@@ -1466,9 +1466,9 @@ void World::GenerateRivers()
     // =========================================================
     // === PHASE 2: D8 DOWNHILL ROUTING WITH PIT-ESCAPING    ===
     // =========================================================
-    for (const auto& seed : chosenSeeds) {
-        int cx = seed.first;
-        int cy = seed.second;
+    for (const auto& river_seed : chosenSeeds) {
+        int cx = river_seed.first;
+        int cy = river_seed.second;
         
         std::vector<std::pair<int, int>> currentPath;
         int safetyCounter = 0;
