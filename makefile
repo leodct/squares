@@ -6,11 +6,12 @@ SRC_DIR     = src
 OBJ_DIR     = obj
 INC_DIR     = include
 LIB_RLIMGUI = lib/rlimgui
+LIB_PERLIN  = lib/PerlinNoise
 
 # Compiler and Flags
 CXX         = g++
 CXXSTD      = -std=c++20
-INCLUDES    = -I$(INC_DIR) -I$(LIB_RLIMGUI) -I/usr/include/imgui -I/usr/include
+INCLUDES    = -I$(INC_DIR) -I$(LIB_RLIMGUI) -I/usr/include/imgui -I/usr/include -I$(LIB_PERLIN)
 # Added -limgui here to link the system-wide ImGui package installed via yay
 LIBS        = -lraylib -limgui -lGL -lm -lpthread -ldl -lrt -lX11
 
