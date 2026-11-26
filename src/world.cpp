@@ -1791,9 +1791,8 @@ void World::PopulateTiles()
             mineral_score = std::clamp(mineral_score, 0.0f, 1.0f);
 
             unsigned int mineral_multiplier = 1e7;
-            unsigned int calculated_minerals = static_cast<unsigned int>(std::pow(mineral_score, 2.2f) * mineral_multiplier);
+            mineral_amount = static_cast<unsigned int>(std::clamp((std::pow(mineral_score, 2.2) * mineral_multiplier), 0.0, static_cast<double>(UINT32_MAX)));
 
-            mineral_amount = std::min(UINT32_MAX, calculated_minerals);
             tile.SetMinerals(mineral_amount);
 
 
