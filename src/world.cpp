@@ -1623,7 +1623,7 @@ void World::PopulateTiles()
                 }
             }
 
-            float avgSlope = validNeighbors > 0 ? (totalDiff / validNeighbors) : 0.0f;
+            float avgSlope = validNeighbors > 0 ? (totalDiff / static_cast<float>(validNeighbors)) : 0.0f;
             float mountain_threshold = 15.0f;
             float norm_steepness = std::clamp(avgSlope / mountain_threshold, 0.0f, 1.0f);
             float steepness_multiplier = 1.15f - (0.40f * norm_steepness);
@@ -1696,7 +1696,7 @@ void World::PopulateTiles()
 
             // Scale exponentially so extreme jagged peaks hit rich status (>100M)
             long long stone_multiplier = 5e8;
-            stone_amount = static_cast<unsigned int>(std::clamp((std::pow(stone_score, 8.0) * stone_multiplier), 0.0, static_cast<double>(UINT32_MAX)));
+            stone_amount = static_cast<unsigned int>(std::clamp((std::pow(stone_score, 8.0) * static_cast<double>(stone_multiplier)), 0.0, static_cast<double>(UINT32_MAX)));
 
             tile.SetStone(stone_amount);
 
@@ -1707,9 +1707,9 @@ void World::PopulateTiles()
             
             // Perlin noise for broad, organic distribution of mineral zones
             static siv::PerlinNoise perlin{static_cast<siv::PerlinNoise::seed_type>(seed - 12973)};
-            float nx_metal = static_cast<float>(x) / width;
-            float ny_metal = static_cast<float>(y) / height;
-            float metal_noise = perlin.normalizedOctave2D_01(nx_metal * 5.0f, ny_metal * 5.0f, 3, 0.5f);
+            float nx_metal = static_cast<float>(x) / static_cast<float>(width);
+            float ny_metal = static_cast<float>(y) / static_cast<float>(height);
+            float metal_noise = static_cast<float>(perlin.normalizedOctave2D_01(nx_metal * 5.0f, ny_metal * 5.0f, 3, 0.5f));
             metal_noise = std::max(0.0f, metal_noise - 0.5f); // Noise floor
 
             // Terrain weighting: Ores favor rugged, barren, and elevated regions
@@ -1736,9 +1736,9 @@ void World::PopulateTiles()
             float norm_lumber = std::clamp(tile.GetMaxLumber() / 1500.0f, 0.0f, 1.0f);
 
             // Perlin noise for broad, organic regional coal deposit fields
-            float nx_coal = static_cast<float>(x) / width;
-            float ny_coal = static_cast<float>(y) / height;
-            float coal_noise = perlin.normalizedOctave2D_01(nx_coal * 4.0f, ny_coal * 4.0f, 3, 0.5f);
+            float nx_coal = static_cast<float>(x) / static_cast<float>(width);
+            float ny_coal = static_cast<float>(y) / static_cast<float>(height);
+            float coal_noise = static_cast<float>(perlin.normalizedOctave2D_01(nx_coal * 4.0f, ny_coal * 4.0f, 3, 0.5f));
             coal_noise = std::max(0.0f, coal_noise - 0.35f); // Threshold to create distinct coal basins
 
             // Combine factors: requires low elevation, flat terrain, and vegetation/lumber background
@@ -1781,9 +1781,9 @@ void World::PopulateTiles()
             }
 
             // Perlin noise for broad regional mineral basins
-            float nx_min = static_cast<float>(x) / width;
-            float ny_min = static_cast<float>(y) / height;
-            float mineral_noise = perlin.normalizedOctave2D_01(nx_min * 5.0f, ny_min * 5.0f, 3, 0.5f);
+            float nx_min = static_cast<float>(x) / static_cast<float>(width);
+            float ny_min = static_cast<float>(y) / static_cast<float>(height);
+            float mineral_noise = static_cast<float>(perlin.normalizedOctave2D_01(nx_min * 5.0f, ny_min * 5.0f, 3, 0.5f));
             //mineral_noise = std::max(0.0f, mineral_noise - 0.3f);
 
             // Combine factors with the smooth water multiplier
