@@ -1696,7 +1696,6 @@ void World::PopulateTiles()
 
             // Scale exponentially so extreme jagged peaks hit rich status (>100M)
             long long stone_multiplier = 5e8;
-            //stone_amount = stone_score * stone_multiplier;
             stone_amount = static_cast<unsigned int>(std::clamp((std::pow(stone_score, 8.0) * stone_multiplier), 0.0, static_cast<double>(UINT32_MAX)));
 
             tile.SetStone(stone_amount);
@@ -1720,9 +1719,8 @@ void World::PopulateTiles()
             float final_metal_factor = metal_noise * metal_score;
 
             int metal_multiplier = 3e7; 
-            metal_amount = (std::pow(final_metal_factor, 2.0f) * metal_multiplier);
-                
-            metal_amount = std::min(UINT32_MAX, metal_amount);
+            metal_amount = static_cast<unsigned int>(std::clamp((std::pow(final_metal_factor, 2.0) * metal_multiplier), 0.0, static_cast<double>(UINT32_MAX)));
+
 
             tile.SetMetals(metal_amount);
             
