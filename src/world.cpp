@@ -1812,7 +1812,7 @@ void World::PopulateTiles()
         for (int y = 0; y < height; ++y){
             for (int x = 0; x < width; ++x){
                 unsigned long long sum = 0;
-                int count = 0;
+                unsigned long long count = 0;
                 
                 // Correct 3x3 box blur neighbor lookup
                 for (int sy = -1; sy <= 1; ++sy) {
