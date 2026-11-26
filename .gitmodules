@@ -1,3 +1,6 @@
 [submodule "lib/rlimgui"]
 	path = lib/rlimgui
 	url = git@github.com:raylib-extras/rlimgui
+[submodule "lib/PerlinNoise"]
+	path = lib/PerlinNoise
+	url = https://github.com/Reputeless/PerlinNoise
