@@ -226,8 +226,8 @@ void World::PreviewWinds() const
 
             // Center of the tile in pixel space
             Vector2 center = {
-                (x * TILE_SIZE) + (TILE_SIZE * 0.5f),
-                (y * TILE_SIZE) + (TILE_SIZE * 0.5f)
+                static_cast<float>(x * TILE_SIZE) + (static_cast<float>(TILE_SIZE) * 0.5f),
+                static_cast<float>(y * TILE_SIZE) + (static_cast<float>(TILE_SIZE) * 0.5f)
             };
 
             // Scale the wind vector for clear visualization
