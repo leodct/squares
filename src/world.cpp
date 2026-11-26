@@ -317,9 +317,9 @@ void World::PreviewSoilFertility() const
             float fertility = tiles[index].GetSoilFertility();
 
             Color c = {
-                std::lerp(dry_col.r, fertile_col.r, fertility),
-                std::lerp(dry_col.g, fertile_col.g, fertility),
-                std::lerp(dry_col.b, fertile_col.b, fertility),
+                static_cast<unsigned char>(std::lerp(dry_col.r, fertile_col.r, fertility)),
+                static_cast<unsigned char>(std::lerp(dry_col.g, fertile_col.g, fertility)),
+                static_cast<unsigned char>(std::lerp(dry_col.b, fertile_col.b, fertility)),
                 255
             };
 
