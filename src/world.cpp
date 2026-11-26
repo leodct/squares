@@ -8,7 +8,7 @@
 #include <iostream>
 
 
-World::World(int _width, int _height, int _seed, unsigned char _sea_level): width(_width), height(_height), seed(_seed), sea_level(_sea_level), MAX_TEMP(35), MIN_TEMP(-15)
+World::World(int _width, int _height, int _seed, unsigned char _sea_level): seed(_seed), width(_width), height(_height), sea_level(_sea_level), MAX_TEMP(35), MIN_TEMP(-15)
 {
     tiles = std::vector<Tile>(width * height);
 }

@@ -43,13 +43,13 @@ public:
 
     private:
     
+    int seed;
     const int width, height;
     const unsigned char sea_level;
     float MAX_TEMP, MIN_TEMP;
     std::vector<Tile> tiles;
     std::vector<Vector2> plates;
     std::vector<Vector2> plate_velocities;
-    int seed;
     
     void CreateTiles();
     void GenerateTectonics();
