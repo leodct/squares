@@ -362,6 +362,13 @@ void Game::AssignCityToCountry(int city_id, int country_id)
     }
 }
 
+void Game::AssignCitiesToCountry(std::vector<int> &city_ids, int country_id)
+{
+    for (int id : city_ids){
+        AssignCityToCountry(id, country_id);
+    }
+}
+
 World &Game::GetWorld()
 {
     return *world;
