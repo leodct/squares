@@ -271,7 +271,19 @@ void Game::EditCountry(int id, Country data)
 
 void Game::CreateCity(std::string name, int tile_id)
 {
+    if (!world) {
+        std::cerr << "[ERROR] Cannot create city! World pointer is invalid!\n";
+        return;
+    }
+
+    if (tile_id < 0 || tile_id >= static_cast<int>(world->GetTiles().size())) {
+        std::cerr << "[ERROR] Cannot create city! Invalid origin tile ID: " << tile_id << "\n";
+        return;
+    }
+
+    int new_city_id = static_cast<int>(all_cities.size());
     all_cities.push_back(City(name, tile_id));
+    AssignTileToCity(tile_id, new_city_id);
 }
 
 void Game::DeleteCity(int id)
