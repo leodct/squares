@@ -12,7 +12,7 @@ public:
     void AddTiles(std::vector<int> ntiles);
     void AddTile(int tile_id);
     void RemoveTile(int tile_id);
-    void RemoveTiles(std::vector<int> tiles);
+    void RemoveTiles(std::vector<int> ntiles);
     std::vector<int>& GetTiles();
     const std::vector<int>& GetTiles() const;
 

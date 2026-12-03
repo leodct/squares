@@ -33,9 +33,9 @@ void City::RemoveTile(int tile_id)
     }
 }
 
-void City::RemoveTiles(std::vector<int> tiles)
+void City::RemoveTiles(std::vector<int> ntiles)
 {
-    for (int i : tiles){
+    for (int i : ntiles){
         RemoveTile(i);
     }
 }
