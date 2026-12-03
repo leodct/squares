@@ -304,20 +304,20 @@ void Game::AssignTileToCity(int tile_id, int city_id)
     if (tile_id >= 0 && tile_id < static_cast<int>(world->GetTiles().size())){
         Tile &tile = world->GetTile(tile_id);
         
-        // Quick lambda to remove the tile from any city that might still claim it
-        auto remove_id_from_old_cities = [this](int id) {
+        // Quick lambda to remove the tile from any city that might still claim it.
+        auto remove_id_from_old_cities = [this, tile_id]() {
             for (auto &old_city : all_cities){
-                old_city.RemoveTile(id);
+                old_city.RemoveTile(tile_id);
             }
         };
         
         if (city_id >= 0 && city_id < static_cast<int>(all_cities.size()) && all_cities[city_id].Exists()){   
-            remove_id_from_old_cities(tile_id);
+            remove_id_from_old_cities();
             all_cities[city_id].AddTile(tile_id);
             tile.SetCity(city_id);
         }
         else if (city_id == -1){
-            remove_id_from_old_cities(tile_id);
+            remove_id_from_old_cities();
             tile.SetCity(city_id);
         }
     }
@@ -342,11 +342,24 @@ void Game::UnassignTiles(const std::vector<int> &tile_ids)
 
 void Game::AssignCityToCountry(int city_id, int country_id)
 {
-    if (!world) {
-        std::cerr << "[ERROR] Invalid world pointer! Cannot assign city to country!\n";
-        return;
-    };
+    if (city_id >= 0 && city_id < static_cast<int>(all_cities.size()) && all_cities[city_id].Exists()){
+        // Quick lambda to remove the city from all countries that might still claim it.
+        auto remove_city_from_countries = [this, city_id]() {
+            for (auto &c : all_countries){
+                c.UnassignCity(city_id);
+            }
+        };
 
+        if (country_id >= 0 && country_id < static_cast<int>(all_countries.size()) && all_countries[country_id].GetActive()){
+            remove_city_from_countries();
+            all_cities[city_id].SetCountry(country_id);
+            all_countries[country_id].AssignCity(city_id);
+        }
+        else if (country_id == -1){
+            remove_city_from_countries();
+            all_cities[city_id].SetCountry(country_id);
+        }
+    }
 }
 
 World &Game::GetWorld()

@@ -66,8 +66,8 @@ public:
     void UnassignTile(int tile_id);
     void UnassignTiles(const std::vector<int> &tile_ids);
 
-    void AssignCitiesToCountry(std::vector<int> &city_ids, int country_id);
     void AssignCityToCountry(int city_id, int country_id);
+    void AssignCitiesToCountry(std::vector<int> &city_ids, int country_id);
 
     World& GetWorld();
     const World& GetWorld() const;
