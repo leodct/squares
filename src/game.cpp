@@ -320,6 +320,23 @@ void Game::AssignTileToCity(int tile_id, int city_id)
     }
 }
 
+void Game::AssignTilesToCity(const std::vector<int> &tile_ids, int city_id)
+{
+    for (int t : tile_ids){
+        AssignTileToCity(t, city_id);
+    }
+}
+
+void Game::UnassignTile(int tile_id)
+{
+    AssignTileToCity(tile_id, -1);
+}
+
+void Game::UnassignTiles(const std::vector<int> &tile_ids)
+{
+    AssignTilesToCity(tile_ids, -1);
+}
+
 World &Game::GetWorld()
 {
     return *world;
