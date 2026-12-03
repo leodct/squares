@@ -205,13 +205,34 @@ void UIRenderer::Draw(PreviewMode &mode, Camera2D camera, Game &game, World &wor
             ImGui::OpenPopup("EditCountryModal");
         }
 
-        if (ImGui::BeginPopupModal("EditCountryModal", nullptr, ImGuiWindowFlags_AlwaysAutoResize)){
+        if (ImGui::BeginPopupModal("EditCountryModal", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
             static int selected_country = 0;
-            if (game.GetCountries().size() == 0){
+            const auto &countries = game.GetCountries();
+            int total_countries = static_cast<int>(countries.size());
+        
+            if (total_countries == 0) {
+                selected_country = 0;
                 ImGui::Text("No countries!");
-            }
-            else {
-                ImGui::Combo("CountrySelector", &selected_country, game.GetCountries().data()->GetName().c_str(), static_cast<int>(game.GetCountries().size()));
+            } else {
+                if (selected_country < 0) {
+                    selected_country = 0;
+                } else if (selected_country >= total_countries) {
+                    selected_country = total_countries - 1;
+                }
+            
+                std::vector<std::string> country_name_storage;
+                country_name_storage.reserve(static_cast<size_t>(total_countries));
+                for (const Country &c : countries) {
+                    country_name_storage.push_back(c.GetName());
+                }
+            
+                std::vector<const char*> country_names;
+                country_names.reserve(static_cast<size_t>(total_countries));
+                for (const std::string &s : country_name_storage) {
+                    country_names.push_back(s.c_str());
+                }
+            
+                ImGui::Combo("CountrySelector", &selected_country, country_names.data(), total_countries);
             }
 
             if (game.GetCountries().size() != 0) {
