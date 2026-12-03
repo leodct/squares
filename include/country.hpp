@@ -3,7 +3,6 @@
 #include <string>
 #include <raylib.h>
 #include <vector>
-#include "city.hpp"
 
 class Country {
 public:
@@ -13,10 +12,7 @@ public:
     Color GetColor() const;
     void SetColor(Color ncol);
 
-    /// @returns Amount of tiles owned by this country
-    int GetSize(const std::vector<City>& all_cities) const;
-    
-    const std::vector<int> GetOwnedTiles(const std::vector<City>& all_cities) const;
+    const std::vector<int> &GetCities() const;
     
     std::string GetName() const;
     void SetName(std::string nname);
@@ -29,14 +25,13 @@ public:
 private:
     std::string name;
     Color color;
-    // Tiles controlled by the country.
-    std::vector<int> controlled_land;
     // The country's internal ID. Will never change.
     const int self_id;
-
     // Whether this country is active or not. 
     // Inactive countries cannot be interacted with or make decisions.
     bool active;
+    // Controlled cities
+    std::vector<int> controlled_cities;
 };
 
 #endif
