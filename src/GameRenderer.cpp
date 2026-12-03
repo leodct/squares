@@ -41,8 +41,8 @@ void GameRenderer::DrawSelection(const Game &game, const World& world)
         // Fast membership lookup grid
         // Store whether a tile is selected or not in a vector
         std::vector<bool> is_selected(world.GetWidth() * world.GetHeight(), false);
-        for (int idx : selected_tiles) {
-            if (idx >= 0 && idx < is_selected.size()) {
+        for (size_t idx : selected_tiles) {
+            if (idx < is_selected.size()) {
                 is_selected[idx] = true;
             }
         }
@@ -54,8 +54,8 @@ void GameRenderer::DrawSelection(const Game &game, const World& world)
             int x = idx % world.GetWidth();
             int y = idx / world.GetWidth();
              
-            float px = x * TILE_SIZE;
-            float py = y * TILE_SIZE;
+            float px = static_cast<float>(x * TILE_SIZE);
+            float py = static_cast<float>(y * TILE_SIZE);
              
             // Draw edge line only if the neighboring tile in that direction is NOT selected
             // Top edge
