@@ -4,8 +4,9 @@
 #include <algorithm>
 
 Game::Game(GameRules _rules, std::unique_ptr<World> _world) : 
-    world(std::move(_world)), rules(_rules),
-    current_date(_rules.starting_date)
+    world(std::move(_world)),
+    current_date(_rules.starting_date),
+    rules(_rules)
 {
 }
 
