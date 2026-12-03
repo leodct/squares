@@ -34,24 +34,9 @@ void Country::SetColor(Color ncol)
     color = ncol;
 }
 
-int Country::GetSize(const std::vector<City>& all_cities) const {
-    return static_cast<int>(GetOwnedTiles(all_cities).size());
-}
-
-
-const std::vector<int> Country::GetOwnedTiles(const std::vector<City> &all_cities) const
+const std::vector<int> &Country::GetCities() const
 {
-    std::vector<int> owned_tiles;
-
-    for (City c : all_cities) {
-        if (c.GetCountry() == self_id){    
-            for (int tile : c.GetTiles()){
-                owned_tiles.push_back(tile);
-            }
-        }
-    }
-
-    return owned_tiles;
+    return controlled_cities;
 }
 
 bool Country::GetActive() const
@@ -62,4 +47,33 @@ bool Country::GetActive() const
 void Country::SetActive(bool flag)
 {
     active = flag;
+}
+
+void Country::AssignCity(int city_id)
+{
+    if (std::find(controlled_cities.begin(), controlled_cities.end(), city_id) == controlled_cities.end()){
+        controlled_cities.push_back(city_id);
+    }
+}
+
+void Country::AssignCities(const std::vector<int> &city_ids)
+{
+    for (int id : city_ids){
+        AssignCity(id);
+    }
+}
+
+void Country::UnassignCity(int city_id)
+{
+    std::vector<int>::iterator it = std::find(controlled_cities.begin(), controlled_cities.end(), city_id);
+    if (it != controlled_cities.end()){
+        controlled_cities.erase(it);
+    }
+}
+
+void Country::UnassignCities(const std::vector<int> &city_ids)
+{
+    for (int id : city_ids){
+        UnassignCity(id);
+    }
 }
