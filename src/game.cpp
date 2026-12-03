@@ -12,7 +12,7 @@ Game::Game(GameRules _rules, std::unique_ptr<World> _world) :
 
 bool Game::SaveGame(const std::string &save_name) const
 {
-    fs::path file_path = fsutils::GetSavesDirectory() / (save_name + ".sav");
+    /*fs::path file_path = fsutils::GetSavesDirectory() / (save_name + ".sav");
     fs::create_directories(file_path.parent_path()); // <- Ensure the folder is a real thing
 
     std::ofstream file(file_path, std::ios::binary);
@@ -100,13 +100,14 @@ bool Game::SaveGame(const std::string &save_name) const
         bool active = country.GetActive();
         file.write(reinterpret_cast<const char*>(&active), sizeof(bool));
     }
-
+    */
+   std::cout << "[WARNING] GAME SAVING/LOADING HAS BEEN TEMPORARILY DISABLED" << std::endl;
     return true;
 }
 
 std::unique_ptr<Game> Game::LoadGame(const std::string &save_name)
 {
-    fs::path file_path = fsutils::GetSavesDirectory() / (save_name + ".sav");
+    /*fs::path file_path = fsutils::GetSavesDirectory() / (save_name + ".sav");
     std::ifstream file(file_path, std::ios::binary);
 
     if (!file.is_open()) {
@@ -235,6 +236,9 @@ std::unique_ptr<Game> Game::LoadGame(const std::string &save_name)
 
     std::cout << "[INFO] Successfully loaded game: " << save_name << "\n";
     return game;
+    */
+   std::cout << "[WARNING] GAME SAVING/LOADING HAS BEEN TEMPORARILY DISABLED" << std::endl;
+   return nullptr;
 }
 
 void Game::CreateCountry(std::string name, Color color)
