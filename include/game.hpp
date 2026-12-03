@@ -5,6 +5,7 @@
 #include "country.hpp"
 #include "tile.hpp"
 #include "world.hpp"
+#include "city.hpp"
 
 struct Date {
     int day;
