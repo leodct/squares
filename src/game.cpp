@@ -461,12 +461,12 @@ void Game::DrawCities() const
     for (auto&c : all_cities) {
         if (!c.Exists()){
             std::cerr << "[ERROR] Trying to draw a non-existing city!\n";
-            return;
+            continue;
         }
         int tile = c.GetOrigin();
         if (tile < 0 || tile >= static_cast<int>(world->GetTiles().size())){
             std::cerr << "[ERROR] Invalid origin tile for city " << c.GetName() << " with ID " << c.GetID() << std::endl;
-            return;
+            continue;
         }
 
         int x = tile % world->GetWidth();
