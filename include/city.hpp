@@ -10,6 +10,7 @@ public:
 
     void SetTiles(std::vector<int> ntiles);
     void AddTiles(std::vector<int> ntiles);
+    void AddTile(int tile_id);
     std::vector<int>& GetTiles();
     const std::vector<int>& GetTiles() const;
 

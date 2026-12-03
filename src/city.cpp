@@ -14,8 +14,14 @@ void City::SetTiles(std::vector<int> ntiles)
 void City::AddTiles(std::vector<int> ntiles)
 {
     for (int i : ntiles){
-        if (std::find(tiles.begin(), tiles.end(), i) == tiles.end())
-        tiles.push_back(i);
+        AddTile(i);
+    }
+}
+
+void City::AddTile(int tile_id)
+{
+    if (std::find(tiles.begin(), tiles.end(), tile_id) == tiles.end()){
+        tiles.push_back(tile_id);
     }
 }
 
