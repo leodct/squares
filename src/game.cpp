@@ -348,8 +348,8 @@ void Game::DrawCities() const
         int x = tile % world->GetWidth();
         int y = tile / world->GetWidth();
 
-        float px = (x * TILE_SIZE) + (TILE_SIZE / 2.0f);
-        float py = (y * TILE_SIZE) + (TILE_SIZE / 2.0f);
+        float px = static_cast<float>(x * TILE_SIZE) + (TILE_SIZE / 2.0f);
+        float py = static_cast<float>(y * TILE_SIZE) + (TILE_SIZE / 2.0f);
 
         //DrawRectanglePro({ px, py, TILE_SIZE, TILE_SIZE }, { TILE_SIZE / 2.0f, 0.0f }, 45.0f, MAROON);
         DrawCircleV({px, py}, TILE_SIZE / 2.0f, MAROON);
