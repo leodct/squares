@@ -557,6 +557,16 @@ Tile &World::GetTile(int x, int y)
     return tiles[x + y * width];
 }
 
+const Tile &World::GetTile(int tile_id) const
+{
+    return tiles[tile_id];
+}
+
+Tile &World::GetTile(int tile_id)
+{
+    return tiles[tile_id];
+}
+
 const std::vector<Tile> &World::GetTiles() const
 {
     return tiles;

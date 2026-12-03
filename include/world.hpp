@@ -37,6 +37,8 @@ public:
     
     const Tile& GetTile(int x, int y) const;
     Tile& GetTile(int x, int y);
+    const Tile& GetTile(int tile_id) const;
+    Tile& GetTile(int tile_id);
     const std::vector<Tile>& GetTiles() const;
     std::vector<Tile>& GetTiles();
     
