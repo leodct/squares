@@ -8,6 +8,7 @@
 class Country {
 public:
     Country(std::string name, Color color, int self_id);
+    Country(std::string name, Color color, size_t self_id); // <- For easy country creation based on vector sizes
 
     Color GetColor() const;
     void SetColor(Color ncol);

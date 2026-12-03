@@ -5,6 +5,10 @@ Country::Country(std::string _name, Color _color, int _self_id) : name(_name), c
 {
 }
 
+Country::Country(std::string _name, Color _color, size_t _self_id) : name(_name), color(_color), self_id(static_cast<int>(_self_id)), active(true)
+{
+}
+
 std::string Country::GetName() const
 {
     return name;
