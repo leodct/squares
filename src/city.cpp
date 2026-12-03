@@ -55,7 +55,7 @@ void City::SetName(std::string new_name)
     name = new_name;
 }
 
-const std::string City::GetName() const
+const std::string &City::GetName() const
 {
     return name;
 }

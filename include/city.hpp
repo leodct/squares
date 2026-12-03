@@ -14,7 +14,7 @@ public:
     const std::vector<int>& GetTiles() const;
     
     void SetName(std::string new_name);
-    const std::string GetName() const;
+    const std::string &GetName() const;
     
     void SetOrigin(int new_origin);
     int GetOrigin() const;
