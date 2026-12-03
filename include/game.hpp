@@ -61,6 +61,7 @@ public:
      */
     void EditCity(int id, City new_city);
 
+    // Tiles and ownership
     void AssignTileToCity(int tile_id, int city_id);
     void AssignTilesToCity(const std::vector<int> &tile_ids, int city_id);
     void UnassignTile(int tile_id);
@@ -69,18 +70,24 @@ public:
     void AssignCityToCountry(int city_id, int country_id);
     void AssignCitiesToCountry(std::vector<int> &city_ids, int country_id);
 
+    std::vector<int> GetCountryTiles(int country_id) const;
+
+    // World
     World& GetWorld();
     const World& GetWorld() const;
 
+    // Selection
     std::vector<int>& GetSelection();
     const std::vector<int>& GetSelection() const;
     void SetSelection(std::vector<int>& selection);
     void AddSelection(std::vector<int>& selection);
     void ClearSelection();
 
+    // Rendering
     void DrawCountries() const;
     void DrawCities() const;
 
+    // Logic
     void TickDay();
 
     static const int COUNTRY_NAME_MAX_SIZE = 64;

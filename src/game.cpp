@@ -369,6 +369,31 @@ void Game::AssignCitiesToCountry(std::vector<int> &city_ids, int country_id)
     }
 }
 
+std::vector<int> Game::GetCountryTiles(int country_id) const
+{
+    std::vector<int> country_tiles;
+
+    if (country_id < 0 || country_id >= static_cast<int>(all_countries.size())) {
+        std::cerr << "[ERROR] Trying to access non-existing country's territory!\n";
+        return country_tiles;
+    }
+    if (!all_countries[country_id].GetActive()){
+        std::cerr << "[ERROR] Trying to read deleted country's territory\n";
+        return country_tiles;
+    }
+
+    const std::vector<int> &country_cities = all_countries[country_id].GetCities();
+
+    for (int city_id : country_cities){
+        if (!all_cities[city_id].Exists()) continue;
+
+        const City &city = all_cities[city_id];
+        country_tiles.insert(country_tiles.end(), city.GetTiles().begin(), city.GetTiles().end());
+    }
+
+    return country_tiles;
+}
+
 World &Game::GetWorld()
 {
     return *world;
