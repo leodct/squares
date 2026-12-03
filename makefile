@@ -11,7 +11,7 @@ LIB_PERLIN  = lib/PerlinNoise
 # Compiler and Flags
 CXX         = g++
 CXXSTD      = -std=c++20
-INCLUDES    = -I$(INC_DIR) -I$(LIB_RLIMGUI) -I/usr/include/imgui -I/usr/include -I$(LIB_PERLIN)
+INCLUDES    = -I$(INC_DIR) -I$(LIB_RLIMGUI) -isystem lib/usr/include/imgui -I/usr/include -isystem $(LIB_PERLIN)
 # Added -limgui here to link the system-wide ImGui package installed via yay
 LIBS        = -lraylib -limgui -lGL -lm -lpthread -ldl -lrt -lX11
 
@@ -45,7 +45,7 @@ endif
 EXECUTABLE     = $(BUILD_DIR)/$(TARGET_NAME)$(TARGET_SUFFIX)
 
 CXXFLAGS       = $(CXXFLAGS_BASE) $(OPT_FLAGS) $(WARN_FLAGS) $(SANITIZE_FLAGS)
-CXXFLAGS_RL    = $(CXXFLAGS_BASE) $(OPT_FLAGS) -Wall -Wextra $(SANITIZE_FLAGS)
+CXXFLAGS_RL    = $(CXXFLAGS_BASE) $(OPT_FLAGS) -w $(SANITIZE_FLAGS)
 LDFLAGS        = $(OPT_FLAGS) $(SANITIZE_FLAGS) $(LIBS)
 
 # Object Files Mapping (Only your project files + local rlImGui wrapper)
