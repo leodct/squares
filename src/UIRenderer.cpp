@@ -395,6 +395,7 @@ void UIRenderer::Draw(PreviewMode &mode, Camera2D camera, Game &game, World &wor
                     ImGui::SameLine();
                     if (ImGui::Button("Create City", ImVec2(60, 0))) {
                         game.CreateCity(std::string(city_name), selection[0]);
+                        game.ClearSelection();
                         ImGui::CloseCurrentPopup();
                     }
                     if (ImGui::Button("Cancel", ImVec2(240, 0))){
