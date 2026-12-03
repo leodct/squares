@@ -403,6 +403,10 @@ void UIRenderer::Draw(PreviewMode &mode, Camera2D camera, Game &game, World &wor
                         game.AssignTilesToCity(selection, selected_city);
                         ImGui::CloseCurrentPopup();
                     }
+                    if (ImGui::Button("Unassign Tiles", ImVec2(ImGui::GetContentRegionAvail().x, 20.0f))) {
+                        game.UnassignTiles(selection);
+                        ImGui::CloseCurrentPopup();
+                    }
                 }
                 else {
                     ImGui::Text("No cities");
