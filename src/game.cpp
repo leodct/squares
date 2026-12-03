@@ -282,7 +282,7 @@ void Game::CreateCity(std::string name, int tile_id)
     }
 
     int new_city_id = static_cast<int>(all_cities.size());
-    all_cities.push_back(City(name, tile_id));
+    all_cities.push_back(City(name, tile_id, new_city_id));
     AssignTileToCity(tile_id, new_city_id);
 }
 
@@ -304,7 +304,11 @@ const std::vector<City> &Game::GetCities() const
 
 void Game::EditCity(int id, City new_city)
 {
-    all_cities[id] = new_city;
+    all_cities[id].tiles   = new_city.tiles;
+    all_cities[id].name    = new_city.name;
+    all_cities[id].origin  = new_city.origin;
+    all_cities[id].country = new_city.country;
+    all_cities[id].exists  = new_city.exists;
 }
 
 void Game::AssignTileToCity(int tile_id, int city_id)
@@ -455,7 +459,16 @@ void Game::DrawCountries() const
 void Game::DrawCities() const
 {
     for (auto&c : all_cities) {
+        if (!c.Exists()){
+            std::cerr << "[ERROR] Trying to draw a non-existing city!\n";
+            return;
+        }
         int tile = c.GetOrigin();
+        if (tile < 0 || tile >= static_cast<int>(world->GetTiles().size())){
+            std::cerr << "[ERROR] Invalid origin tile for city " << c.GetName() << " with ID " << c.GetID() << std::endl;
+            return;
+        }
+
         int x = tile % world->GetWidth();
         int y = tile / world->GetWidth();
 
