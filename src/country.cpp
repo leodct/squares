@@ -31,7 +31,7 @@ void Country::SetColor(Color ncol)
 }
 
 int Country::GetSize(const std::vector<City>& all_cities) const {
-    return GetOwnedTiles(all_cities).size();
+    return static_cast<int>(GetOwnedTiles(all_cities).size());
 }
 
 
