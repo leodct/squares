@@ -480,13 +480,22 @@ void Game::TickYear()
 
 void Game::DrawTerritory(const Country &country) const
 {
+    if (!world) {
+        std::cerr << "[ERROR] World pointer is invalid!\n";
+        return;
+    }
+    if (!country.GetActive()){
+        std::cerr << "[WARNING] Trying to draw deleted country!\n";
+        return;
+    }
+
     float line_thickness = 2.0f;
     Color outline_col = country.GetColor();
     Color inside_col = country.GetColor();
     outline_col.a = 255;
     inside_col.a = 100;
 
-    const auto& territory = country.GetOwnedTiles(all_cities);
+    std::vector<int> territory = GetCountryTiles(country.GetID());
     int width = world->GetWidth();
     int height = world->GetHeight();
 
