@@ -381,7 +381,7 @@ void Game::TickYear()
 
 void Game::DrawTerritory(const Country &country) const
 {
-    int line_thickness = 2;
+    float line_thickness = 2.0f;
     Color outline_col = country.GetColor();
     Color inside_col = country.GetColor();
     outline_col.a = 255;
