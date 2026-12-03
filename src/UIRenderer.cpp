@@ -267,7 +267,7 @@ void UIRenderer::Draw(PreviewMode &mode, Camera2D camera, Game &game, World &wor
                             static std::vector<bool> selected_city_flags;
                         
                             // Dynamically resize if the number of cities changed
-                            if (selected_city_flags.size() != total_cities) {
+                            if (static_cast<int>(selected_city_flags.size()) != total_cities) {
                                 selected_city_flags.resize(total_cities, 0);
                             }
                         
@@ -347,7 +347,7 @@ void UIRenderer::Draw(PreviewMode &mode, Camera2D camera, Game &game, World &wor
         // --- TILE SETTINGS UI ---
         if (!game.GetSelection().empty()){
             auto& selection = game.GetSelection();
-            int tile_count = selection.size();
+            int tile_count = static_cast<int>(selection.size());
 
             std::string window_title = (tile_count == 1) ? "Tile selector" : std::to_string(tile_count) + " tiles selected."; 
             
