@@ -295,6 +295,31 @@ void Game::EditCity(int id, City new_city)
     all_cities[id] = new_city;
 }
 
+void Game::AssignTileToCity(int tile_id, int city_id)
+{
+    if (!world) return;
+    if (tile_id >= 0 && tile_id < static_cast<int>(world->GetTiles().size())){
+        Tile &tile = world->GetTile(tile_id);
+        
+        // Quick lambda to remove the tile from any city that might still claim it
+        auto remove_id_from_old_cities = [this](int id) {
+            for (auto &old_city : all_cities){
+                old_city.RemoveTile(id);
+            }
+        };
+        
+        if (city_id >= 0 && city_id < static_cast<int>(all_cities.size()) && all_cities[city_id].Exists()){   
+            remove_id_from_old_cities(tile_id);
+            all_cities[city_id].AddTile(tile_id);
+            tile.SetCity(city_id);
+        }
+        else if (city_id == -1){
+            remove_id_from_old_cities(tile_id);
+            tile.SetCity(city_id);
+        }
+    }
+}
+
 World &Game::GetWorld()
 {
     return *world;

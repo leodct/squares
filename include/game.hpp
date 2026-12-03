@@ -60,6 +60,14 @@ public:
      */
     void EditCity(int id, City new_city);
 
+    void AssignTileToCity(int tile_id, int city_id);
+    void AssignTilesToCity(const std::vector<int> &tile_ids, int city_id);
+    void UnassignTile(int tile_id);
+    void UnassignTiles(const std::vector<int> &tile_ids);
+
+    void AssignCitiesToCountry(std::vector<int> &city_ids, int country_id);
+    void AssignCityToCountry(int city_id, int country_id);
+
     World& GetWorld();
     const World& GetWorld() const;
 
