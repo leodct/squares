@@ -9,7 +9,7 @@ class Game;
 
 class City {
 public:
-    City(std::string name, int origin_tile);
+    City(std::string name, int origin_tile, int id);
 
     const std::vector<int>& GetTiles() const;
     
@@ -20,6 +20,8 @@ public:
     int GetOrigin() const;
     
     int GetCountry() const;
+
+    int GetID() const;
     
     bool Exists() const;
     void Destroy();
@@ -36,6 +38,7 @@ protected:
     void SetCountry(int new_country);
 
 private:
+    const int self_id;
     std::vector<int> tiles;
     std::string name;
     int origin;

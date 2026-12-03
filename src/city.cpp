@@ -1,7 +1,7 @@
 #include "city.hpp"
 #include <algorithm>
 
-City::City(std::string _name, int origin_tile) : name(_name), origin(origin_tile), country(-1), exists(true)
+City::City(std::string _name, int origin_tile, int id) : self_id(id), name(_name), origin(origin_tile), country(-1), exists(true)
 {
     tiles = std::vector<int>();
 }
@@ -78,6 +78,11 @@ void City::SetCountry(int new_country)
 int City::GetCountry() const
 {
     return country;
+}
+
+int City::GetID() const
+{
+    return self_id;
 }
 
 bool City::Exists() const
