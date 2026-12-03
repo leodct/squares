@@ -4,6 +4,9 @@
 #include <raylib.h>
 #include <vector>
 
+// Forward declaration for friend class.
+class Game;
+
 class Country {
 public:
     Country(std::string name, Color color, int self_id);
@@ -22,6 +25,12 @@ public:
     bool GetActive() const;
     void SetActive(bool flag);
 
+protected:
+    void AssignCity(int city_id);
+    void AssignCities(const std::vector<int> &city_ids);
+    void UnassignCity(int city_id);
+    void UnassignCities(const std::vector<int> &city_ids);
+
 private:
     std::string name;
     Color color;
@@ -32,6 +41,8 @@ private:
     bool active;
     // Controlled cities
     std::vector<int> controlled_cities;
+
+    friend class Game;
 };
 
 #endif
