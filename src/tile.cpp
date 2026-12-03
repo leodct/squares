@@ -1,8 +1,8 @@
 #include "tile.hpp"
 
 Tile::Tile(unsigned char _height) : 
-    height(_height), plate_id(0), rainfall(128), temperature(20), current_lumber(0),
-    max_lumber(0), lumber_regeneration(0), soil_fertility(0.5f), metals(0), coal(0),
+    height(_height), rainfall(128), temperature(20), wind({0.0f, 0.0f}), plate_id(0), soil_fertility(0.5f), 
+    current_lumber(0), lumber_regeneration(0), max_lumber(0), metals(0), coal(0),
     stone(0), minerals(0), city_id(-1)
 {
 }
@@ -20,7 +20,7 @@ unsigned char Tile::GetHeight() const
 void Tile::Step(int days)
 {
     // Increase lumber
-    ((current_lumber += lumber_regeneration * days) >= max_lumber) ? current_lumber = max_lumber : current_lumber;
+    ((current_lumber += lumber_regeneration * static_cast<float>(days)) >= max_lumber) ? current_lumber = max_lumber : current_lumber;
 }
 
 int Tile::GetPlateId() const
