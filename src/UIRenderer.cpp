@@ -286,12 +286,11 @@ void UIRenderer::Draw(PreviewMode &mode, Camera2D camera, Game &game, World &wor
                             if (ImGui::Button("Apply", ImVec2(ImGui::GetContentRegionAvail().x / 2.0f, 30.0f))) {
                                 std::vector<int> cities_to_assign;
                                 for (int i = 0; i < total_cities; ++i) {
-                                    if (selected_city_flags[i]) {
-                                        City c = game.GetCity(i);
-                                        c.SetCountry(country.GetID());
-                                        game.EditCity(i, c);
+                                    if (selected_city_flags[i] && game.GetCity(i).Exists()) {
+                                        cities_to_assign.push_back(i);
                                     }
                                 }
+                                game.AssignCitiesToCountry(cities_to_assign, country.GetID());
                                 ImGui::CloseCurrentPopup();
                             }
                             ImGui::SameLine();
@@ -400,10 +399,8 @@ void UIRenderer::Draw(PreviewMode &mode, Camera2D camera, Game &game, World &wor
 
                     ImGui::Combo("##city_selector_combo", &selected_city, city_names.data(), static_cast<int>(game.GetCities().size()));
                     
-                    if (ImGui::Button("Set City", ImVec2(ImGui::GetContentRegionAvail().x, 20))){
-                        for (int tile : selection){
-                            world.GetTiles()[tile].SetCity(selected_city);
-                        }
+                    if (ImGui::Button("Set City", ImVec2(ImGui::GetContentRegionAvail().x, 20.0f))) {
+                        game.AssignTilesToCity(selection, selected_city);
                         ImGui::CloseCurrentPopup();
                     }
                 }
