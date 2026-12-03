@@ -25,6 +25,21 @@ void City::AddTile(int tile_id)
     }
 }
 
+void City::RemoveTile(int tile_id)
+{
+    std::vector<int>::iterator it = std::find(tiles.begin(), tiles.end(), tile_id);
+    if (it != tiles.end()){
+        tiles.erase(it);
+    }
+}
+
+void City::RemoveTiles(std::vector<int> tiles)
+{
+    for (int i : tiles){
+        RemoveTile(i);
+    }
+}
+
 std::vector<int> &City::GetTiles()
 {
     return tiles;
