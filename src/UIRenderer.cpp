@@ -392,13 +392,20 @@ void UIRenderer::Draw(PreviewMode &mode, Camera2D camera, Game &game, World &wor
             if (ImGui::BeginPopupModal("Assign tiles to a city", nullptr, ImGuiWindowFlags_AlwaysAutoResize)){
                 static int selected_city = 0;
                 if (game.GetCities().size() != 0){
-                    std::vector<const char*> city_names;
-                    for (const City& c : game.GetCities()){
-                        city_names.push_back(c.GetName().c_str());
+                    std::vector<std::string> city_name_storage;
+                    city_name_storage.reserve(game.GetCities().size());
+                    for (const City& c : game.GetCities()) {
+                        city_name_storage.push_back(c.GetName());
                     }
-
-                    ImGui::Combo("##city_selector_combo", &selected_city, city_names.data(), static_cast<int>(game.GetCities().size()));
-                    
+                
+                    std::vector<const char*> city_names;
+                    city_names.reserve(city_name_storage.size());
+                    for (const std::string& s : city_name_storage) {
+                        city_names.push_back(s.c_str());
+                    }
+                
+                    ImGui::Combo("##city_selector_combo", &selected_city, city_names.data(), static_cast<int>(city_names.size()));
+                
                     if (ImGui::Button("Set City", ImVec2(ImGui::GetContentRegionAvail().x, 20.0f))) {
                         game.AssignTilesToCity(selection, selected_city);
                         ImGui::CloseCurrentPopup();
