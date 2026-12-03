@@ -52,8 +52,8 @@ int main(int argc, char const *argv[])
     rlImGuiSetup(true);
 
     // Save/Load UI state variables
-    char save_name_buf[128] = "my_save";
-    int selected_save_index = 0;
+    //char save_name_buf[128] = "my_save";
+    //int selected_save_index = 0;
     std::vector<std::string> available_saves = GetAvailableSaves();
     bool mouse_dragging = false;
     std::pair<Vector2, Vector2> selection;
