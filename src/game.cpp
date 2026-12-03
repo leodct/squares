@@ -297,7 +297,10 @@ void Game::EditCity(int id, City new_city)
 
 void Game::AssignTileToCity(int tile_id, int city_id)
 {
-    if (!world) return;
+    if (!world) {
+        std::cerr << "[ERROR] Cannot assign tile to a city! World pointer is invalid!\n";
+        return;
+    };
     if (tile_id >= 0 && tile_id < static_cast<int>(world->GetTiles().size())){
         Tile &tile = world->GetTile(tile_id);
         
@@ -335,6 +338,15 @@ void Game::UnassignTile(int tile_id)
 void Game::UnassignTiles(const std::vector<int> &tile_ids)
 {
     AssignTilesToCity(tile_ids, -1);
+}
+
+void Game::AssignCityToCountry(int city_id, int country_id)
+{
+    if (!world) {
+        std::cerr << "[ERROR] Invalid world pointer! Cannot assign city to country!\n";
+        return;
+    };
+
 }
 
 World &Game::GetWorld()
